@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wishes for Chin - Happy 16th Birthday!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #cfa3e6, #8a2be2);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating balloons */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: #9370db;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.7;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: #9370db;
+        }
+
+        .balloon:nth-child(2) {
+            background: #ba55d3;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(3) {
+            background: #9932cc;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .balloon:nth-child(4) {
+            background: #8a2be2;
+            left: 30%;
+            animation-delay: 6s;
+        }
+
+        .balloon:nth-child(5) {
+            background: #9400d3;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(6) {
+            background: #8b008b;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .balloon:nth-child(7) {
+            background: #800080;
+            left: 90%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Floating Sidebar Styles */
+        .sidebar {
+            width: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            height: auto;
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar:hover {
+            width: 180px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(-50%) scale(1.02);
+        }
+
+        .sidebar .logo {
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .sidebar .logo h2 {
+            font-size: 1rem;
+            color: #8a2be2;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar:hover .logo h2 {
+            opacity: 1;
+        }
+
+        .sidebar .nav-links {
+            list-style: none;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sidebar .nav-links li {
+            padding: 12px 0;
+            position: relative;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sidebar .nav-links li:hover {
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        .sidebar .nav-links li a {
+            text-decoration: none;
+            color: #555;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            white-space: nowrap;
+            width: 100%;
+            justify-content: flex-start;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-links li a:hover {
+            background: rgba(138, 43, 226, 0.1);
+            transform: translateX(5px);
+        }
+
+        .sidebar .nav-links li a i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #8a2be2;
+            min-width: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar .nav-links li a:hover i {
+            transform: scale(1.1);
+        }
+
+        .sidebar .nav-links li a span {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar:hover .nav-links li a span {
+            opacity: 1;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 0;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: #8a2be2;
+            border-radius: 5px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #4b0082;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8a2be2, transparent);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #8a2be2;
+            margin-top: 20px;
+        }
+
+        /* Wishes Section */
+        .wishes-section {
+            margin: 30px 0;
+        }
+
+        .wishes-section h2 {
+            text-align: center;
+            color: #4b0082;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0 20px;
+        }
+
+        .wishes-section h2::before, .wishes-section h2::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 2px;
+            background: #8a2be2;
+        }
+
+        .wishes-section h2::before {
+            left: -60px;
+        }
+
+        .wishes-section h2::after {
+            right: -60px;
+        }
+
+        .wishes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #8a2be2;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .wish-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .wish-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(138, 43, 226, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            color: #8a2be2;
+        }
+
+        .wish-title {
+            color: #8a2be2;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .wish-content {
+            line-height: 1.7;
+            color: #555;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .wish-content p {
+            margin-bottom: 15px;
+        }
+
+        .wish-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Back to Home Button */
+        .back-home {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #8a2be2;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .back-home a:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .back-home a i {
+            margin-right: 10px;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            max-width: 350px;
+        }
+
+        .music-player:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            color: #8a2be2;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            color: #4b0082;
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            margin-left: 15px;
+            max-width: 200px;
+        }
+
+        .music-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8a2be2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-artist {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .playlist-btn {
+            margin-left: 10px;
+            background: none;
+            border: none;
+            color: #8a2be2;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .playlist {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 250px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+        }
+
+        .playlist.show {
+            display: block;
+        }
+
+        .playlist-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .playlist-item:hover {
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        .playlist-item.active {
+            background: rgba(138, 43, 226, 0.1);
+            color: #8a2be2;
+            font-weight: 600;
+        }
+
+        .playlist-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+                left: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            
+            .sidebar:hover {
+                width: 150px;
+                transform: translateY(-50%) scale(1.02);
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .wish-card {
+                padding: 25px;
+            }
+            
+            .wish-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .wish-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .wishes-section h2::before, .wishes-section h2::after {
+                width: 30px;
+            }
+            
+            .wishes-section h2::before {
+                left: -40px;
+            }
+            
+            .wishes-section h2::after {
+                right: -40px;
+            }
+            
+            .music-player {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            
+            .playlist {
+                right: 0;
+                left: 0;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Balloons -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <div class="container">
+        <!-- Floating Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>For my Chin</h2>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="gallery.html">
+                        <i class="fas fa-images"></i>
+                        <span>Gallery</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="wishes.html" style="background: rgba(138, 43, 226, 0.1);">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishes</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Birthday Wishes for Chin</h1>
+                <p>Three heartfelt wishes for your special day</p>
+            </div>
+
+            <!-- Wishes Section -->
+            <div class="wishes-section">
+                <h2>My Wishes for You</h2>
+                <div class="wishes-container">
+                    <!-- First Wish -->
+                    <div class="wish-card">
+                        <div class="wish-header">
+                            <div class="wish-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="wish-title">Wish for Happiness</h3>
+                        </div>
+                        <div class="wish-content">
+                            <p>My first wish for you is endless happiness. I hope that every day brings you joy, laughter, and reasons to smile. May you find happiness in the little things and may your heart always be light and full of positivity.</p>
+                            <p>No matter what challenges life may bring, I wish for you to always find that beautiful optimism that makes you so special. Your happiness means a lot, and I'll be here to support you in finding it.</p>
+                            <p>Don't stress yourself too much anymore, let me help you carry some of your burden and be one of the reasons to make you smile.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Second Wish -->
+                    <div class="wish-card">
+                        <div class="wish-header">
+                            <div class="wish-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3 class="wish-title">Wish for Love</h3>
+                        </div>
+                        <div class="wish-content">
+                            <p>My second wish is for you to always be surrounded by love. May you feel loved not just by me, but by all the wonderful people in your life. You deserve to be cherished and appreciated for the amazing person you are.</p>
+                            <p>I hope you never doubt how much you mean to me and how I care about you. As you continue to grow and blossom into the incredible woman you're becoming, may love always be your guiding light and your safe harbor.</p>
+                            <p>I will always be by your side, so don't be afraid to ask me for help when you need one</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Third Wish -->
+                    <div class="wish-card">
+                        <div class="wish-header">
+                            <div class="wish-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="wish-title">Wish for Success</h3>
+                        </div>
+                        <div class="wish-content">
+                            <p>My third wish is for your success in all your endeavors. As you begin this new chapter, I wish for you to achieve all your dreams and goals. May you find passion in your pursuits and fulfillment in your accomplishments.</p>
+                            <p>Whether it's your personal growth, or your future aspirations, I believe in you completely. You have so much potential, and I can't wait to see all the amazing things you'll achieve. Remember that I'll always be  cheering you on every step of the way.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Home Button -->
+            <div class="back-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="music-controls">
+            <button class="music-btn" id="prev-btn">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="music-btn" id="play-pause-btn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="music-btn" id="next-btn">
+                <i class="fas fa-step-forward"></i>
+            </button>
+        </div>
+        <div class="music-info">
+            <div class="music-title" id="current-song">Click play to start music</div>
+            <div class="music-artist" id="current-artist">Birthday Playlist</div>
+        </div>
+        <button class="playlist-btn" id="playlist-toggle">
+            <i class="fas fa-list"></i>
+        </button>
+        <div class="playlist" id="playlist">
+            <!-- Playlist items will be added here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audio-player" loop></audio>
+
+    <script>
+        // Simple animation for wish cards on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const wishCards = document.querySelectorAll('.wish-card');
+            
+            wishCards.forEach((card, index) => {
+                // Stagger the animation
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 200);
+            });
+        });
+
+        // Music Player Functionality
+        const audioPlayer = document.getElementById('audio-player');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const playlistToggle = document.getElementById('playlist-toggle');
+        const playlist = document.getElementById('playlist');
+        const currentSongElement = document.getElementById('current-song');
+        const currentArtistElement = document.getElementById('current-artist');
+
+        // Playlist - Replace these with your actual MP3 files
+        const playlistSongs = [
+            {
+                title: "Palagi",
+                artist: "TJ x KZ",
+                src: "palagi.mp3" // Replace with your MP3 file
+            },
+            {
+               title: "Musika",
+                artist: "Dionela",
+                src: "musika.mp3" // Replace with your MP3 file
+            },
+            {
+                title: "Ikot",
+                artist: "Over October",
+                src: "ikot.mp3" // Replace with your MP3 file
+            }
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+
+        // Initialize playlist
+        function initializePlaylist() {
+            playlist.innerHTML = '';
+            playlistSongs.forEach((song, index) => {
+                const playlistItem = document.createElement('div');
+                playlistItem.className = 'playlist-item';
+                if (index === currentSongIndex) {
+                    playlistItem.classList.add('active');
+                }
+                playlistItem.innerHTML = `
+                    <div>${song.title}</div>
+                    <div style="font-size: 0.7rem; color: #888;">${song.artist}</div>
+                `;
+                playlistItem.addEventListener('click', () => {
+                    playSong(index);
+                });
+                playlist.appendChild(playlistItem);
+            });
+            
+            // Load the first song
+            loadSong(currentSongIndex);
+        }
+
+        // Load a song
+        function loadSong(index) {
+            const song = playlistSongs[index];
+            audioPlayer.src = song.src;
+            currentSongElement.textContent = song.title;
+            currentArtistElement.textContent = song.artist;
+            
+            // Update active item in playlist
+            document.querySelectorAll('.playlist-item').forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Play a song
+        function playSong(index) {
+            if (index !== currentSongIndex) {
+                currentSongIndex = index;
+                loadSong(currentSongIndex);
+            }
+            
+            audioPlayer.play()
+                .then(() => {
+                    isPlaying = true;
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                })
+                .catch(error => {
+                    console.log("Autoplay prevented:", error);
+                    currentSongElement.textContent = "Click play to start music";
+                });
+        }
+
+        // Toggle play/pause
+        function togglePlayPause() {
+            if (isPlaying) {
+                audioPlayer.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                audioPlayer.play()
+                    .then(() => {
+                        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    })
+                    .catch(error => {
+                        console.log("Play failed:", error);
+                        // If autoplay is blocked, load the first song and try again
+                        if (currentSongIndex === 0) {
+                            loadSong(0);
+                        }
+                    });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Play next song
+        function playNextSong() {
+            currentSongIndex = (currentSongIndex + 1) % playlistSongs.length;
+            playSong(currentSongIndex);
+        }
+
+        // Play previous song
+        function playPreviousSong() {
+            currentSongIndex = (currentSongIndex - 1 + playlistSongs.length) % playlistSongs.length;
+            playSong(currentSongIndex);
+        }
+
+        // Event listeners
+        playPauseBtn.addEventListener('click', togglePlayPause);
+        nextBtn.addEventListener('click', playNextSong);
+        prevBtn.addEventListener('click', playPreviousSong);
+        playlistToggle.addEventListener('click', () => {
+            playlist.classList.toggle('show');
+        });
+
+        // When a song ends, play the next one
+        audioPlayer.addEventListener('ended', playNextSong);
+
+        // Close playlist when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.music-player')) {
+                playlist.classList.remove('show');
+            }
+        });
+
+        // Initialize the music player
+        initializePlaylist();
+    </script>
+</body>
+</html>
